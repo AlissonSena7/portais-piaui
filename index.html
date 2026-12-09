@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Monitor Acadêmico das publicações oficiais dos portais das Instituições de Ensino Superior públicas do Piauí: UFPI, UESPI e IFPI."
+  />
+  <title>Monitor Acadêmico — Portais IES do Piauí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <div>
+            <h1>Monitor Acadêmico</h1>
+            <p class="subtitle">
+              Publicações recentes dos portais oficiais das IES públicas do Piauí (UFPI, UESPI e IFPI)
+            </p>
+          </div>
+        </div>
+        <div class="header-meta" id="ultima-atualizacao" aria-live="polite">
+          <span class="meta-label">Última coleta:</span>
+          <span class="meta-value" id="ultima-coleta-texto">Carregando...</span>
+        </div>
+      </div>
+
+      <section class="stats-grid" aria-label="Resumo de publicações por instituição">
+        <div class="stat-card stat-total">
+          <span class="stat-label">Total de publicações</span>
+          <strong class="stat-value" id="count-total">0</strong>
+        </div>
+        <div class="stat-card stat-ufpi">
+          <span class="stat-label">UFPI</span>
+          <strong class="stat-value" id="count-ufpi">0</strong>
+          <span class="stat-desc">Universidade Federal do Piauí</span>
+        </div>
+        <div class="stat-card stat-uespi">
+          <span class="stat-label">UESPI</span>
+          <strong class="stat-value" id="count-uespi">0</strong>
+          <span class="stat-desc">Universidade Estadual do Piauí</span>
+        </div>
+        <div class="stat-card stat-ifpi">
+          <span class="stat-label">IFPI</span>
+          <strong class="stat-value" id="count-ifpi">0</strong>
+          <span class="stat-desc">Instituto Federal do Piauí</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container main-content">
+    <section class="controls-panel" aria-label="Filtros e pesquisa">
+      <div class="search-wrapper">
+        <label for="campo-busca" class="sr-only">Pesquisar por título ou resumo</label>
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          id="campo-busca"
+          class="search-input"
+          placeholder="Buscar por palavra-chave no título ou resumo..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="btn-limpar-busca"
+          class="clear-search-btn"
+          aria-label="Limpar busca"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group" role="group" aria-label="Filtrar por instituição">
+          <span class="filter-label">Instituição:</span>
+          <div class="filter-buttons" id="filtro-instituicao">
+            <button type="button" class="filter-btn active" data-sigla="TODAS" aria-pressed="true">
+              Todas
+            </button>
+            <button type="button" class="filter-btn filter-ufpi" data-sigla="UFPI" aria-pressed="false">
+              UFPI
+            </button>
+            <button type="button" class="filter-btn filter-uespi" data-sigla="UESPI" aria-pressed="false">
+              UESPI
+            </button>
+            <button type="button" class="filter-btn filter-ifpi" data-sigla="IFPI" aria-pressed="false">
+              IFPI
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filtrar por origem da coleta">
+          <span class="filter-label">Origem:</span>
+          <div class="filter-buttons" id="filtro-origem">
+            <button type="button" class="filter-btn active" data-origem="TODAS" aria-pressed="true">
+              Todas
+            </button>
+            <button type="button" class="filter-btn" data-origem="estatica" aria-pressed="false">
+              Estática
+            </button>
+            <button type="button" class="filter-btn" data-origem="selenium" aria-pressed="false">
+              Selenium
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="status-resultados" class="results-count" aria-live="polite">
+          Carregando publicações...
+        </p>
+        <button type="button" id="btn-resetar-filtros" class="reset-link" hidden>
+          Limpar todos os filtros
+        </button>
+      </div>
+    </section>
+
+    <section id="estado-carregamento" class="state-box" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Carregando publicações...</h2>
+      <p>Lendo os dados coletados em <code>./ies_piaui_dados.json</code>.</p>
+    </section>
+
+    <section id="estado-erro" class="state-box state-error" role="alert" hidden>
+      <div class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <h2 id="erro-titulo">Não foi possível carregar os dados</h2>
+      <p id="erro-mensagem"></p>
+      <div class="tip-box">
+        <strong>Dica para abrir localmente:</strong>
+        <p>
+          Se você abriu o arquivo diretamente pelo sistema de arquivos (<code>file://</code>),
+          os navegadores bloqueiam requisições <code>fetch()</code> por segurança (CORS).
+          Inicie um servidor local na pasta do projeto e acesse pelo navegador:
+        </p>
+        <pre><code>python -m http.server 8000</code></pre>
+        <p>Depois, abra <a href="http://localhost:8000" target="_blank" rel="noopener noreferrer">http://localhost:8000</a>.</p>
+      </div>
+      <button type="button" id="btn-tentar-novamente" class="primary-btn">
+        Tentar novamente
+      </button>
+    </section>
+
+    <section id="estado-vazio" class="state-box" aria-live="polite" hidden>
+      <div class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+      <h2>Nenhuma publicação encontrada</h2>
+      <p id="vazio-mensagem">
+        Não encontramos publicações que correspondam aos filtros selecionados.
+      </p>
+      <button type="button" id="btn-limpar-vazio" class="primary-btn">
+        Limpar filtros
+      </button>
+    </section>
+
+    <section aria-label="Lista de publicações">
+      <div id="grid-publicacoes" class="cards-grid" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Monitor Acadêmico — Portais IES do Piauí &bull; Dados coletados de fontes públicas oficiais (UFPI, UESPI e IFPI).
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
